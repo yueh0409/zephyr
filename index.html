@@ -193,7 +193,7 @@ font-size:.88rem;line-height:1.65;color:var(--muted);box-shadow:inset 0 1px 0 rg
 
 /* contact */
 .contact-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px}
-.contact-btn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:78px;
+.contact-btn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:78px;text-decoration:none;
 padding:17px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.65);color:#fff;transition:transform.15s ease,filter.15s ease;
 box-shadow:0 18px 38px rgba(50,110,160,.22),inset 0 1px 0 rgba(255,255,255,.55)}
 .contact-btn:active{transform:translateY(1px)}
@@ -206,6 +206,8 @@ box-shadow:0 18px 38px rgba(50,110,160,.22),inset 0 1px 0 rgba(255,255,255,.55)}
 .cb-line{background:linear-gradient(140deg,rgba(24,214,104,.96),rgba(5,122,58,.97))}
 .cb-mail{background:linear-gradient(140deg,rgba(88,196,255,.96),rgba(8,105,205,.97))}
 @media (max-width:480px){.contact-btn>.cb-copy{display:none}}
+.contact-fallback{max-width:640px;margin-top:12px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.contact-fallback button{background:none;border:0;padding:0;color:var(--blue-deep);font-weight:900;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 footer{padding:34px 0 46px;color:var(--muted);font-size:.9rem}
 .footer-inner{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.75);padding-top:26px}
 .footer-brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--ink);margin:0}
@@ -622,20 +624,21 @@ opacity:0;pointer-events:none;transition:opacity.2s ease,transform.2s ease;overf
 <div class="sec-head">
 <div class="sec-kicker">Contact</div>
 <h2 id="contact-title">聯絡我們</h2>
-<p>點按鈕複製帳號或信箱。第一次購買請先到官方 LINE 領取商家發放的暱稱，結帳時要填寫；也可以寄信到助理信箱詢問，助理會轉告我們處理。</p>
+<p>點官方 LINE 按鈕會直接跳到 LINE 加好友；點助理信箱按鈕會直接打開你的寄信程式寫信。第一次購買請先到官方 LINE 領取商家發放的暱稱，結帳時要填寫；也可以寄信到助理信箱詢問，助理會轉告我們處理。</p>
 </div>
 <div class="contact-actions">
-<button class="contact-btn cb-line" type="button" data-copy="@926egnyw" data-copy-label="官方 LINE ID">
+<a class="contact-btn cb-line" id="contactLineBtn" data-external="line" href="https://line.me/ti/p/@926egnyw" target="_blank" rel="noopener" aria-label="加官方 LINE 好友 @926egnyw">
 <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.47 7.24 8.16 7.88 0.32 0.07 0.75 0.21 0.86 0.49 0.1 0.25 0.07 0.64 0.03 0.9l-0.14 0.86c-0.04 0.26 -0.2 1.02 0.89 0.56 1.09 -0.47 5.88 -3.47 8.02 -5.94C21.3 14.06 22 12.6 22 11c0 -4.42 -4.48 -8 -10 -8Z" fill="currentColor"/></svg></span>
-<span><span class="cb-main">官方 LINE @926egnyw</span><br><span class="cb-sub">主要接單管道，訂單也傳這裡確認</span></span>
-<span class="cb-copy">複製 ID</span>
-</button>
-<button class="contact-btn cb-mail" type="button" data-copy="yueh0409@muse.ai" data-copy-label="助理信箱">
+<span><span class="cb-main">官方 LINE @926egnyw</span><br><span class="cb-sub">點了直接跳到 LINE 加好友，訂單也傳這裡確認</span></span>
+<span class="cb-copy">點我加好友</span>
+</a>
+<a class="contact-btn cb-mail" id="contactMailBtn" data-external="mail" href="mailto:yueh0409@muse.ai?subject=%E8%A9%A2%E5%95%8F%20ZEPHYR%20%E5%AF%B6%E5%8F%AF%E5%A4%A2%E4%BB%A3%E6%89%93%E4%BB%A3%E7%B7%B4" target="_blank" rel="noopener" aria-label="寄信到助理信箱 yueh0409@muse.ai">
 <span class="cb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
-<span><span class="cb-main">助理信箱 yueh0409@muse.ai</span><br><span class="cb-sub">有問題可寄信給助理，助理會轉告我們處理</span></span>
-<span class="cb-copy">複製信箱</span>
-</button>
+<span><span class="cb-main">助理信箱 yueh0409@muse.ai</span><br><span class="cb-sub">點了直接寄信給助理，助理會轉告我們處理</span></span>
+<span class="cb-copy">點我寄信</span>
+</a>
 </div>
+<p class="contact-fallback">如果點了沒有跳轉：信箱可以先 <button type="button" data-copy="yueh0409@muse.ai" data-copy-label="助理信箱">複製助理信箱</button> 再到你的寄信程式貼上收件人；LINE 可以 <button type="button" data-copy="@926egnyw" data-copy-label="官方 LINE ID">複製 LINE ID</button> 再到 LINE 搜尋加好友。</p>
 </div>
 </section>
 </div>
@@ -970,6 +973,33 @@ navigator.clipboard.writeText(text).then(done,fallback);
 Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn){
 btn.addEventListener("click",function(){
 copyText(btn.getAttribute("data-copy"),btn.getAttribute("data-copy-label")||"");
+});
+});
+
+/* ---------- external contact links (LINE / mailto) ---------- */
+/* This page runs inside an in-app webview / iframe. A plain mailto: anchor
+   without target="_blank" tries to navigate the frame itself and is silently
+   dropped, so both contact links open as a new external context instead.
+   On click we also try window.open() during the user gesture (the escape
+   webviews honour); if that returns a window we stop the anchor's own
+   navigation so it does not fire twice. If nothing opened and the page is
+   still visible shortly after, point the visitor at the copy fallback
+   printed under the buttons. */
+Array.prototype.slice.call(document.querySelectorAll("a[data-external]")).forEach(function(link){
+link.addEventListener("click",function(e){
+var url=link.getAttribute("href");
+var kind=link.getAttribute("data-external");
+var opened=null;
+try{opened=window.open(url,"_blank","noopener");}catch(err){opened=null;}
+if(opened){e.preventDefault();}
+setTimeout(function(){
+if(document.hidden)return;
+if(kind==="mail"){
+showToast("若寄信程式沒打開，可先複製信箱 yueh0409@muse.ai 再寄信");
+}else{
+showToast("若 LINE 沒打開，可先複製 LINE ID @926egnyw 再搜尋加好友");
+}
+},1200);
 });
 });
 
